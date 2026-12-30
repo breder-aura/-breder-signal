@@ -1,0 +1,10 @@
+[
+  {"name": "Hacker News: agentes", "type": "hackernews", "query": "AI agents", "min_points": 20},
+  {"name": "Hacker News: automação", "type": "hackernews", "query": "automation", "min_points": 20},
+  {"name": "Hacker News: trabalho", "type": "hackernews", "query": "future of work", "min_points": 5},
+  {"name": "arXiv: IA e agentes", "type": "arxiv", "query": "cat:cs.AI AND all:agents"},
+  {"name": "arXiv: educação", "type": "arxiv", "query": "cat:cs.CY AND all:education"},
+  {"name": "GitHub: agentes", "type": "github", "query": "ai agent in:name,description"},
+  {"name": "MIT Technology Review", "type": "rss", "url": "https://www.technologyreview.com/feed/"},
+  {"name": "Smashing Magazine", "type": "rss", "url": "https://www.smashingmagazine.com/feed/"}
+]

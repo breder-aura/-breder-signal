@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "breder-signal"
+version = "0.1.0"
+description = "Radar de sinais emergentes em IA, agentes, automação, design, educação e futuro do trabalho"
+requires-python = ">=3.10"
+dependencies = ["anthropic>=2.25,<3", "pydantic>=2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["radar"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

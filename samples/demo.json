@@ -1,0 +1,142 @@
+{
+  "now": "2026-01-15T12:00:00+00:00",
+  "entries": [
+    {
+      "item": {
+        "title": "Agente fictício concilia notas fiscais e só chama humanos nas exceções",
+        "url": "https://example.com/conciliacao",
+        "source": "Fonte Fictícia A",
+        "published": "2026-01-14T12:00:00+00:00",
+        "summary": "Demonstração aberta de conciliação fiscal."
+      },
+      "analysis": {
+        "theme": "Agentes",
+        "relevance": 5,
+        "novelty": 4,
+        "summary": "Uma demonstração aberta concilia notas fiscais e envia a uma pessoa apenas os casos duvidosos.",
+        "so_what": "Escritórios de contabilidade podem cobrar por nota conciliada em vez de por hora. Um piloto com um único cliente mostraria quantas exceções sobram."
+      }
+    },
+    {
+      "item": {
+        "title": "Agente fictício concilia notas fiscais e só chama humanos nas exceções",
+        "url": "https://example.com/conciliacao?utm_source=boletim",
+        "source": "Fonte Fictícia B",
+        "published": "2026-01-14T12:00:00+00:00",
+        "summary": "Repetido de propósito, para testar a deduplicação."
+      }
+    },
+    {
+      "item": {
+        "title": "Protocolo fictício permite que agentes negociem frete entre si",
+        "url": "https://example.com/frete",
+        "source": "Fonte Fictícia B",
+        "published": "2026-01-13T12:00:00+00:00",
+        "summary": "Especificação preliminar."
+      },
+      "analysis": {
+        "theme": "Agentes",
+        "relevance": 4,
+        "novelty": 5,
+        "summary": "Uma especificação preliminar define como agentes de compradores e transportadoras trocam propostas de frete.",
+        "so_what": "Intermediários que vivem de cotação manual ficam expostos. Quem atende pequenos embarcadores pode testar o papel de agente do comprador."
+      }
+    },
+    {
+      "item": {
+        "title": "Rede de escolas fictícia troca prova final por defesa oral com tutor de IA",
+        "url": "https://example.com/defesa-oral",
+        "source": "Fonte Fictícia C",
+        "published": "2026-01-12T12:00:00+00:00",
+        "summary": "Piloto em três escolas."
+      },
+      "analysis": {
+        "theme": "Educação",
+        "relevance": 4,
+        "novelty": 4,
+        "summary": "Três escolas testam um tutor de IA que conduz a defesa oral e entrega um relatório ao professor.",
+        "so_what": "Há espaço para vender avaliação oral a cursos livres e treinamentos corporativos. O ponto a provar é a confiança do professor no relatório."
+      }
+    },
+    {
+      "item": {
+        "title": "Ferramenta fictícia transforma gravação de tela em automação editável",
+        "url": "https://example.com/gravacao",
+        "source": "Fonte Fictícia A",
+        "published": "2026-01-11T12:00:00+00:00",
+        "summary": "Versão de testes."
+      },
+      "analysis": {
+        "theme": "Automação",
+        "relevance": 4,
+        "novelty": 3,
+        "summary": "O usuário grava uma tarefa e recebe um fluxo que pode editar passo a passo.",
+        "so_what": "Consultorias de automação podem reduzir o tempo de mapeamento e vender manutenção mensal dos fluxos."
+      }
+    },
+    {
+      "item": {
+        "title": "Pesquisa fictícia: equipes pequenas contratam operadores de agentes",
+        "url": "https://example.com/operadores",
+        "source": "Fonte Fictícia C",
+        "published": "2026-01-10T12:00:00+00:00",
+        "summary": "Levantamento com empresas fictícias."
+      },
+      "analysis": {
+        "theme": "Futuro do trabalho",
+        "relevance": 4,
+        "novelty": 3,
+        "summary": "Empresas de até 20 pessoas criam uma função dedicada a supervisionar agentes.",
+        "so_what": "Quem forma profissionais pode lançar um curso prático curto, com projeto real, antes que a função tenha certificações estabelecidas."
+      }
+    },
+    {
+      "item": {
+        "title": "Biblioteca fictícia de componentes se adapta ao nível de leitura do usuário",
+        "url": "https://example.com/leitura",
+        "source": "Fonte Fictícia D",
+        "published": "2026-01-10T12:00:00+00:00",
+        "summary": "Código aberto."
+      },
+      "analysis": {
+        "theme": "Design",
+        "relevance": 3,
+        "novelty": 4,
+        "summary": "Componentes de interface simplificam o texto conforme o nível de leitura escolhido.",
+        "so_what": "Produtos de saúde e finanças para o público geral podem testar a adaptação no cadastro, onde a desistência é fácil de medir."
+      }
+    },
+    {
+      "item": {
+        "title": "Modelo fictício compacto ganha pequena atualização de velocidade",
+        "url": "https://example.com/compacto",
+        "source": "Fonte Fictícia D",
+        "published": "2026-01-09T12:00:00+00:00",
+        "summary": "Notas de versão."
+      },
+      "analysis": {
+        "theme": "IA",
+        "relevance": 2,
+        "novelty": 1,
+        "summary": "Uma atualização incremental de velocidade.",
+        "so_what": "Sem impacto prático para a maioria dos negócios."
+      }
+    },
+    {
+      "item": {
+        "title": "Festival fictício anuncia atrações musicais",
+        "url": "https://example.com/festival",
+        "source": "Fonte Fictícia D",
+        "published": "2026-01-09T12:00:00+00:00",
+        "summary": "Agenda cultural."
+      },
+      "analysis": {
+        "theme": "Fora do radar",
+        "relevance": 1,
+        "novelty": 1,
+        "summary": "Anúncio de atrações.",
+        "so_what": "Sem relação com os temas do radar."
+      }
+    }
+  ]
+}
