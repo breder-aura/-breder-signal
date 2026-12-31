@@ -15,10 +15,12 @@ class Item(BaseModel):
     source: str
     published: datetime
     summary: str = ""
+    hn_id: str | None = None  # discussão no Hacker News, usada para buscar mais texto
 
 
 class Analysis(BaseModel):
     id: int = Field(description="O id do item analisado, copiado da entrada")
+    title_pt: str = Field(description="Título em português; mantenha nomes próprios e de produtos")
     theme: Theme
     relevance: Score = Field(description="Potencial de gerar ou mudar negócios, de 1 a 5")
     novelty: Score = Field(description="Quanto foge do que já é conhecido, de 1 a 5")

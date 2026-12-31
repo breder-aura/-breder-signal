@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 from radar.__main__ import demo_briefing
 from radar.analyze import analyze
-from radar.collect import collect, dedupe, make_item, parse_feed, parse_github, parse_hackernews
+from radar.collect import collect, dedupe, enrich, make_item, parse_feed, parse_github, parse_hackernews
 from radar.models import Analysis, AnalysisBatch, Item, Signal
 from radar.report import render, select
 
@@ -16,7 +16,7 @@ def item(title="T", url="https://example.com/a", published=NOW):
 
 
 def analysis(id=0, theme="IA", relevance=4, novelty=3):
-    return Analysis(id=id, theme=theme, relevance=relevance, novelty=novelty, summary="s", so_what="e")
+    return Analysis(id=id, title_pt="Título", theme=theme, relevance=relevance, novelty=novelty, summary="s", so_what="e")
 
 
 RSS = b"""<rss><channel>
@@ -68,6 +68,30 @@ def test_dedupe_by_url_and_title():
         item("Dois", "https://example.com/a?id=2"),
     ]
     assert [i.title for i in dedupe(items)] == ["Um", "Dois"]
+
+
+def test_dedupe_ignores_case_only_on_github():
+    pair = lambda host: [item("Um", f"https://{host}/a/Radar"), item("Dois", f"https://{host}/a/radar")]
+    assert len(dedupe(pair("github.com"))) == 1
+    assert len(dedupe(pair("example.com"))) == 2
+
+
+def test_enrich_reads_page_and_falls_back_to_comments():
+    long = "texto " * 50
+    page = f"<script><p>lixo</p></script><p>Página {long}</p>".encode()
+    comments = json.dumps({"children": [{"text": f"<p>Comentário {long}"}, {"text": None}]}).encode()
+
+    def fetch(url):
+        if "bloqueada" in url:
+            raise OSError("bloqueada")
+        return comments if "algolia" in url else page
+
+    items = [item("A", "https://example.com/a"), item("B", "https://bloqueada.example"), item("C")]
+    items[0].hn_id, items[1].hn_id = "1", "2"
+    enrich(items, fetch)
+    assert "Texto da página: Página" in items[0].summary and "lixo" not in items[0].summary
+    assert "opiniões: Comentário" in items[1].summary
+    assert items[2].summary == ""
 
 
 def test_failed_source_does_not_stop_the_others():
@@ -123,7 +147,8 @@ def test_select_filters_orders_and_limits():
 def test_render_escapes_third_party_text_and_reports_gaps():
     signal = Signal(item=item("<img> [x](y)", "https://example.com/a>b"), analysis=analysis())
     text = render([signal], now=NOW, days=7, analyzed=1, not_analyzed=2, failed_sources=["HN"])
-    assert r"\<img\> \[x\](y)" in text
+    assert r"Título original: \<img\> \[x\](y)" in text
+    assert "## 1. Título" in text
     assert "(<https://example.com/a%3Eb>)" in text
     assert "sem análise: 2" in text and "falharam nesta edição: HN" in text
 

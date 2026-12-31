@@ -8,7 +8,7 @@ from pathlib import Path
 import anthropic
 
 from .analyze import analyze
-from .collect import collect, dedupe, recent
+from .collect import collect, dedupe, enrich, recent
 from .models import Analysis, Item, Signal
 from .report import render, select
 
@@ -39,6 +39,7 @@ def live_briefing(days: int, limit: int) -> str:
     if not items:
         sys.exit("Nenhum item coletado. Verifique os avisos acima e o acesso à rede.")
     print(f"{len(items)} itens coletados; {min(len(items), limit)} serão analisados.")
+    enrich(items[:limit])
     try:
         signals, missing = analyze(anthropic.Anthropic(), model, items[:limit])
     except anthropic.AuthenticationError:

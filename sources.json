@@ -1,10 +1,16 @@
 [
+  {"name": "Startups", "type": "rss", "url": "https://startups.com.br/feed/"},
+  {"name": "Brazil Journal", "type": "rss", "url": "https://braziljournal.com/feed/"},
+  {"name": "NeoFeed", "type": "rss", "url": "https://neofeed.com.br/feed/"},
+  {"name": "TechCrunch: startups", "type": "rss", "url": "https://techcrunch.com/category/startups/feed/"},
+  {"name": "TechCrunch: IA", "type": "rss", "url": "https://techcrunch.com/category/artificial-intelligence/feed/"},
+  {"name": "Product Hunt", "type": "rss", "url": "https://www.producthunt.com/feed"},
   {"name": "Hacker News: agentes", "type": "hackernews", "query": "AI agents", "min_points": 20},
   {"name": "Hacker News: automação", "type": "hackernews", "query": "automation", "min_points": 20},
   {"name": "Hacker News: trabalho", "type": "hackernews", "query": "future of work", "min_points": 5},
-  {"name": "arXiv: IA e agentes", "type": "arxiv", "query": "cat:cs.AI AND all:agents"},
-  {"name": "arXiv: educação", "type": "arxiv", "query": "cat:cs.CY AND all:education"},
-  {"name": "GitHub: agentes", "type": "github", "query": "ai agent in:name,description"},
+  {"name": "arXiv: IA e agentes", "type": "arxiv", "query": "cat:cs.AI AND all:agents", "max": 10},
+  {"name": "arXiv: educação", "type": "arxiv", "query": "cat:cs.CY AND all:education", "max": 5},
+  {"name": "GitHub: agentes", "type": "github", "query": "ai agent in:name,description", "max": 10},
   {"name": "MIT Technology Review", "type": "rss", "url": "https://www.technologyreview.com/feed/"},
   {"name": "Smashing Magazine", "type": "rss", "url": "https://www.smashingmagazine.com/feed/"}
 ]

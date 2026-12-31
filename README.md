@@ -4,7 +4,8 @@ Radar de sinais emergentes em IA, agentes, automação, design, educação e fut
 Lê fontes públicas, analisa cada item com Claude e gera um briefing em português com até 10 sinais,
 cada um com link para a fonte e um "e daí?" voltado a negócios.
 
-**Estado:** MVP. A demonstração usa dados fictícios. Ainda não há edição gerada com notícias reais.
+**Estado:** MVP. A demonstração usa dados fictícios. A coleta foi testada com notícias reais; a chamada à API do
+Claude, só com um servidor simulado.
 
 Veja um exemplo: [exemplos/briefing-demo.md](exemplos/briefing-demo.md).
 
@@ -32,10 +33,12 @@ A pasta `briefings/` fica fora do git, para que nenhuma edição seja publicada 
 
 ## Como funciona
 
-1. `radar/collect.py` lê as fontes de `sources.json` (Hacker News, arXiv, GitHub e RSS), descarta
-   o que está fora da janela e remove repetições por link e por título.
-2. `radar/analyze.py` pede ao Claude tema, relevância, novidade, resumo e "e daí?". Título e link
-   vêm sempre da coleta, nunca do modelo.
+1. `radar/collect.py` lê as fontes de `sources.json` (Startups, Brazil Journal, NeoFeed, TechCrunch, Product
+   Hunt, Hacker News, arXiv, GitHub e outros), descarta o que está fora da janela e remove repetições
+   por link e por título. Links do Hacker News são completados com o texto da página ou, se ela não
+   abrir, com os comentários da discussão.
+2. `radar/analyze.py` pede ao Claude título em português, tema, relevância, novidade, resumo e
+   "e daí?". O link e o título original vêm sempre da coleta, nunca do modelo.
 3. `radar/report.py` exige relevância mínima 3, ordena por `2 × relevância + novidade` e monta o
    briefing. Em semana fraca saem menos sinais. Fontes que falharam e itens sem análise são informados.
 
@@ -47,7 +50,8 @@ Para acrescentar um feed, inclua em `sources.json`:
 
 ## Limites atuais
 
-- A análise lê só o título e o resumo de cada item, não o artigo completo.
+- A análise lê o título e até 2.000 caracteres de cada item, não o artigo completo.
+- A mesma notícia publicada por dois veículos com títulos diferentes aparece duas vezes na coleta.
 - Repetições são detectadas dentro da mesma edição, não entre edições.
 - Não há agendamento: a ideia é aprovar a qualidade das primeiras edições antes de automatizar.
 

@@ -10,6 +10,7 @@
         "summary": "Demonstração aberta de conciliação fiscal."
       },
       "analysis": {
+        "title_pt": "Agente fictício concilia notas fiscais e só chama humanos nas exceções",
         "theme": "Agentes",
         "relevance": 5,
         "novelty": 4,
@@ -35,6 +36,7 @@
         "summary": "Especificação preliminar."
       },
       "analysis": {
+        "title_pt": "Protocolo fictício permite que agentes negociem frete entre si",
         "theme": "Agentes",
         "relevance": 4,
         "novelty": 5,
@@ -51,6 +53,7 @@
         "summary": "Piloto em três escolas."
       },
       "analysis": {
+        "title_pt": "Rede de escolas fictícia troca prova final por defesa oral com tutor de IA",
         "theme": "Educação",
         "relevance": 4,
         "novelty": 4,
@@ -67,6 +70,7 @@
         "summary": "Versão de testes."
       },
       "analysis": {
+        "title_pt": "Ferramenta fictícia transforma gravação de tela em automação editável",
         "theme": "Automação",
         "relevance": 4,
         "novelty": 3,
@@ -83,6 +87,7 @@
         "summary": "Levantamento com empresas fictícias."
       },
       "analysis": {
+        "title_pt": "Pesquisa fictícia: equipes pequenas contratam operadores de agentes",
         "theme": "Futuro do trabalho",
         "relevance": 4,
         "novelty": 3,
@@ -99,6 +104,7 @@
         "summary": "Código aberto."
       },
       "analysis": {
+        "title_pt": "Biblioteca fictícia de componentes se adapta ao nível de leitura do usuário",
         "theme": "Design",
         "relevance": 3,
         "novelty": 4,
@@ -115,6 +121,7 @@
         "summary": "Notas de versão."
       },
       "analysis": {
+        "title_pt": "Modelo fictício compacto ganha pequena atualização de velocidade",
         "theme": "IA",
         "relevance": 2,
         "novelty": 1,
@@ -131,6 +138,7 @@
         "summary": "Agenda cultural."
       },
       "analysis": {
+        "title_pt": "Festival fictício anuncia atrações musicais",
         "theme": "Fora do radar",
         "relevance": 1,
         "novelty": 1,

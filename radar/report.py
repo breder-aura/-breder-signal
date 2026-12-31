@@ -43,7 +43,7 @@ def render(
     for position, signal in enumerate(signals, 1):
         item, analysis = signal.item, signal.analysis
         lines += [
-            f"## {position}. {escape(item.title)}",
+            f"## {position}. {escape(analysis.title_pt)}",
             "",
             f"**{analysis.theme}** · relevância {analysis.relevance}/5 · novidade {analysis.novelty}/5",
             "",
@@ -55,4 +55,6 @@ def render(
             f"{item.published:%d/%m/%Y}",
             "",
         ]
+        if analysis.title_pt != item.title:
+            lines[-1:] = ["", f"Título original: {escape(item.title)}", ""]
     return "\n".join(lines)
