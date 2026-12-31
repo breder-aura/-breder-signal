@@ -4,6 +4,7 @@ import json
 import re
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import unescape
@@ -16,6 +17,16 @@ from .models import Item
 SUMMARY_CHARS = 2000
 MAX_BYTES = 5_000_000
 FETCH_ERRORS = (OSError, ValueError, HTTPException)
+# Siglas exigem maiúsculas, para não confundir "IA" com o verbo "ia".
+ON_TOPIC = re.compile(
+    r"\b(?:IAs?|AIs?|LLMs?|GPT\S*|UX|UI)\b|(?i:"
+    r"intelig[êe]ncia artificial|artificial intelligence|machine learning|openai|anthropic|chatgpt|claude|gemini"
+    r"|\bagentes? (?:aut[ôo]nom|virtua|de c[óo]digo)|\bagentic|\bchatbot"
+    r"|automa[çt]|automat|\brob[ôo]|\brobot|humanoid"
+    r"|\bdesign|acessibilidade|accessibility"
+    r"|educa[çct]|edtech|\bescolas?\b|\bschools?\b|universidade|\bensino\b"
+    r"|futuro do trabalho|future of work|mercado de trabalho|\bdemiss|\blayoffs?\b|\bjobs?\b|trabalho remoto|produtividade|requalifica)"
+)
 ATOM = "{http://www.w3.org/2005/Atom}"
 
 
@@ -92,7 +103,9 @@ def parse_hackernews(data: bytes, source: str) -> list[Item]:
 
 def page_text(data: bytes) -> str:
     html = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", data.decode("utf-8", "replace"))
-    return clean(" ".join(re.findall(r"(?is)<p[\s>].*?</p>", html)))
+    paragraphs = [clean(p) for p in re.findall(r"(?is)<p[\s>].*?</p>", html)]
+    # Parágrafos curtos costumam ser menu, crédito ou botão.
+    return " ".join(p for p in dict.fromkeys(paragraphs) if len(p) >= 80)
 
 
 def comments_text(data: bytes) -> str:
@@ -100,24 +113,28 @@ def comments_text(data: bytes) -> str:
     return " / ".join(comment[:400] for comment in comments if comment)
 
 
-def enrich(items: list[Item], fetch=fetch) -> None:
-    """Completa links do Hacker News com o texto da página ou, sem ela, com os comentários."""
-    for item in items:
-        if not item.hn_id:
+def enrich_item(item: Item, fetch) -> None:
+    attempts = [("Texto da página", item.url, page_text)]
+    if item.hn_id:
+        attempts.append((
+            "Comentários de leitores, que são opiniões",
+            f"https://hn.algolia.com/api/v1/items/{item.hn_id}", comments_text,
+        ))
+    for label, url, read in attempts:
+        try:
+            text = read(fetch(url))
+        except (*FETCH_ERRORS, KeyError):
             continue
-        attempts = [
-            ("Texto da página", item.url, page_text),
-            ("Comentários de leitores, que são opiniões",
-             f"https://hn.algolia.com/api/v1/items/{item.hn_id}", comments_text),
-        ]
-        for label, url, read in attempts:
-            try:
-                text = read(fetch(url))
-            except (*FETCH_ERRORS, KeyError):
-                continue
-            if len(text) >= 200:
-                item.summary = f"{item.summary} {label}: {text}"[:SUMMARY_CHARS]
-                break
+        if len(text) >= 200:
+            item.summary = f"{item.summary} {label}: {text}"[:SUMMARY_CHARS]
+            return
+
+
+def enrich(items: list[Item], fetch=fetch) -> None:
+    """Completa itens com pouco texto: páginas de notícias e links do Hacker News."""
+    short = [item for item in items if item.read_page or item.hn_id]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(lambda item: enrich_item(item, fetch), short))
 
 
 def parse_github(data: bytes, source: str) -> list[Item]:
@@ -153,6 +170,10 @@ def request_for(config: dict, since: datetime):
         }
         return f"https://api.github.com/search/repositories?{urlencode(params)}", parse_github
     raise ValueError(f"tipo de fonte desconhecido: {kind}")
+
+
+def on_topic(item: Item) -> bool:
+    return bool(ON_TOPIC.search(f"{item.title} {item.summary}"))
 
 
 def url_key(url: str) -> str:
@@ -195,7 +216,14 @@ def collect(sources: list[dict], now: datetime, days: int, fetch=fetch) -> tuple
             failed.append(config["name"])
             print(f"aviso: {config['name']} falhou: {error}")
             continue
-        per_source.append(recent(found, now, days))
+        found = recent(found, now, days)
+        if config.get("filter"):
+            kept = [item for item in found if on_topic(item)]
+            print(f"{config['name']}: {len(found) - len(kept)} de {len(found)} itens fora dos temas")
+            found = kept
+        for item in found:
+            item.read_page = config.get("read_page", False)
+        per_source.append(found)
     # Intercala as fontes para que o limite de itens não favoreça a primeira da lista.
     mixed = [item for group in zip_longest(*per_source) for item in group if item]
     return dedupe(mixed), failed

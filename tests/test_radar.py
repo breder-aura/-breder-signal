@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 from radar.__main__ import demo_briefing
 from radar.analyze import analyze
-from radar.collect import collect, dedupe, enrich, make_item, parse_feed, parse_github, parse_hackernews
+from radar.collect import collect, dedupe, enrich, make_item, on_topic, parse_feed, parse_github, parse_hackernews
 from radar.models import Analysis, AnalysisBatch, Item, Signal
 from radar.report import render, select
 
@@ -78,7 +78,7 @@ def test_dedupe_ignores_case_only_on_github():
 
 def test_enrich_reads_page_and_falls_back_to_comments():
     long = "texto " * 50
-    page = f"<script><p>lixo</p></script><p>Página {long}</p>".encode()
+    page = f"<script><p>lixo</p></script><p>Menu</p><p>Página {long}</p>".encode()
     comments = json.dumps({"children": [{"text": f"<p>Comentário {long}"}, {"text": None}]}).encode()
 
     def fetch(url):
@@ -88,10 +88,27 @@ def test_enrich_reads_page_and_falls_back_to_comments():
 
     items = [item("A", "https://example.com/a"), item("B", "https://bloqueada.example"), item("C")]
     items[0].hn_id, items[1].hn_id = "1", "2"
+    items.append(item("D"))
+    items[3].read_page = True
     enrich(items, fetch)
     assert "Texto da página: Página" in items[0].summary and "lixo" not in items[0].summary
+    assert "Menu" not in items[0].summary
     assert "opiniões: Comentário" in items[1].summary
     assert items[2].summary == ""
+    assert "Texto da página" in items[3].summary
+
+
+def test_topic_filter():
+    for title in ("Startup usa IA no varejo", "Robôs na fábrica", "AI will get cheaper", "Edtech capta", "Sindicato contesta demissões"):
+        assert on_topic(item(title)), title
+    for title in ("Ela ia ao mercado", "GPA reduz dívida tributária", "Hedge funds captam mais"):
+        assert not on_topic(item(title)), title
+
+
+def test_filter_only_applies_to_marked_sources():
+    source = {"name": "R", "type": "rss", "url": "https://r.example"}
+    assert len(collect([source], NOW, 7, lambda _: RSS)[0]) == 1
+    assert collect([{**source, "filter": True}], NOW, 7, lambda _: RSS) == ([], [])
 
 
 def test_failed_source_does_not_stop_the_others():

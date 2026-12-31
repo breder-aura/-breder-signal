@@ -35,7 +35,8 @@ A pasta `briefings/` fica fora do git, para que nenhuma edição seja publicada 
 
 1. `radar/collect.py` lê as fontes de `sources.json` (Startups, Brazil Journal, NeoFeed, TechCrunch, Product
    Hunt, Hacker News, arXiv, GitHub e outros), descarta o que está fora da janela e remove repetições
-   por link e por título. Links do Hacker News são completados com o texto da página ou, se ela não
+   por link e por título. Fontes de assunto geral passam por um filtro de palavras-chave dos temas.
+   Notícias e links do Hacker News são completados com o texto da página; no Hacker News, se ela não
    abrir, com os comentários da discussão.
 2. `radar/analyze.py` pede ao Claude título em português, tema, relevância, novidade, resumo e
    "e daí?". O link e o título original vêm sempre da coleta, nunca do modelo.
@@ -45,8 +46,11 @@ A pasta `briefings/` fica fora do git, para que nenhuma edição seja publicada 
 Para acrescentar um feed, inclua em `sources.json`:
 
 ```json
-{"name": "Nome", "type": "rss", "url": "https://..."}
+{"name": "Nome", "type": "rss", "url": "https://...", "filter": true, "read_page": true}
 ```
+
+`filter` descarta itens sem palavras-chave dos temas (lista em `ON_TOPIC`, em `radar/collect.py`).
+`read_page` lê a página da notícia, para feeds que trazem só a chamada. Os dois são opcionais.
 
 ## Limites atuais
 

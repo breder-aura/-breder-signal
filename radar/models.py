@@ -15,6 +15,7 @@ class Item(BaseModel):
     source: str
     published: datetime
     summary: str = ""
+    read_page: bool = False  # o feed traz só a chamada; vale ler a página
     hn_id: str | None = None  # discussão no Hacker News, usada para buscar mais texto
 
 
